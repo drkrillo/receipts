@@ -29,7 +29,7 @@ def _run(repo: str, *args: str) -> str:
     # errors="replace": these commands stream file CONTENTS, which may be UTF-16,
     # latin-1 or binary. Decoding must never crash the analysis.
     proc = subprocess.run(
-        ["git", "-C", repo, *args],
+        ["git", "-c", "core.quotePath=false", "-C", repo, *args],
         capture_output=True, text=True, errors="replace",
     )
     if proc.returncode != 0:

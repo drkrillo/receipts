@@ -237,3 +237,9 @@ def test_a_full_clone_is_not_reported_as_partial(repo, tmp_path):
     fork = clone(repo, tmp_path / "fork")
     assert git.is_partial_clone(fork.path) is False
     assert os.path.isdir(fork.path)
+
+def test_paths_with_non_ascii_names_are_readable(repo):
+    """Git escapes non-ASCII names unless told not to."""
+    repo.commit("add", {"ñandú.c": "int x;\n"})
+    assert "ñandú.c" in git.list_tree(repo.path)
+    assert git.file_text_at(repo.path, "HEAD", "ñandú.c") == "int x;\n"
