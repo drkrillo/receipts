@@ -20,6 +20,7 @@ classifiers = [
 dependencies = [
     "scancode-toolkit>=32.0,<33.0",
     "license-expression>=30.0,<31.0",
+    "pluggy<1.7" # goes away with ScanCode 33: https://github.com/aboutcode-org/scancode-toolkit/issues/5363
 ]
 
 [project.optional-dependencies]
