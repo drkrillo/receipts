@@ -40,7 +40,7 @@ def scancode_install_hint() -> str:
         "Install it:",
         f"    {py}",
         f"    {activate}",
-        '    pip install "scancode-toolkit>=32.0,<33.0"',
+        '    pip install "scancode-toolkit>=32.0,<33.0" "pluggy<1.7"', # see pyproject.toml 
     ]
     if sys.platform == "darwin":
         lines += ["", "On macOS also install libmagic (ScanCode's bundled copy has no",
