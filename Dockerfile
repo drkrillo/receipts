@@ -16,19 +16,24 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --no-install-project
 COPY README.md LICENSE ./
 COPY receipts/ receipts/
-RUN uv sync --locked --no-editable
+# No cache mount: uv would reuse its cached build of receipts and miss code changes.
+RUN uv sync --locked --no-editable 
 
 FROM base AS runtime-base
+# hadolint ignore=DL3008
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends git \
-    && rm -rf /var/lib/apt/lists/*
+    && apt-get install -y --no-install-recommends git libmagic1t64 \
+    && rm -rf /var/lib/apt/lists/* \
+    && ln -s "/usr/lib/$(uname -m)-linux-gnu/libmagic.so.1" /usr/local/lib/libmagic.so.1
 RUN useradd --uid 10001 --user-group --no-log-init --create-home receipts \
     && install -d -o receipts -g receipts /work /scratch
 ENV PATH=/opt/receipts/bin:$PATH \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     TMPDIR=/scratch \
-    SCANCODE_CACHE=/scratch/scancode-cache
+    SCANCODE_CACHE=/scratch/scancode-cache \
+    TYPECODE_LIBMAGIC_PATH=/usr/local/lib/libmagic.so.1 \
+    TYPECODE_LIBMAGIC_DB_PATH=/usr/share/misc/magic.mgc
 
 FROM runtime-base AS test
 COPY --from=uv /uv /usr/local/bin/uv

@@ -55,3 +55,9 @@ required-environments = [
     "sys_platform == 'linux' and platform_machine == 'aarch64'",
     "sys_platform == 'darwin' and platform_machine == 'arm64'",
 ]
+exclude-dependencies = [
+    "extractcode",
+    "extractcode-7z",
+    "extractcode-libarchive",
+    "typecode-libmagic",
+]
